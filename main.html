@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="剑与勇者的魔法世界 — 一款文字冒险RPG，击败邪恶巨龙无敌暴龙战神！">
+    <title>剑与勇者的魔法世界</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============================== -->
+    <!-- 标题画面 -->
+    <!-- ============================== -->
+    <div id="title-screen" class="screen active">
+        <div class="title-dragon">🐉</div>
+        <h1 class="title-main">剑与勇者的魔法世界</h1>
+        <p class="title-sub">— 讨伐邪恶巨龙 · 无敌暴龙战神 —</p>
+        <div class="title-buttons">
+            <button id="start-btn" class="title-btn">⚔️ 开始冒险</button>
+            <button id="continue-btn" class="title-btn">📂 继续旅程</button>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- 游戏主界面 -->
+    <!-- ============================== -->
+    <div id="game-screen" class="screen">
+        <!-- 顶部栏 -->
+        <div class="game-header">
+            <h2 id="chapter-title">序章</h2>
+            <div class="header-actions">
+                <button id="inventory-btn" class="header-btn">🎒 背包</button>
+                <button id="save-btn" class="header-btn">💾 保存</button>
+            </div>
+        </div>
+
+        <!-- 主体 -->
+        <div class="game-body">
+            <!-- 故事面板 -->
+            <div class="story-panel">
+                <div id="story-text"></div>
+                <div id="choices-container"></div>
+            </div>
+
+            <!-- 角色状态侧栏 -->
+            <div class="hero-sidebar">
+                <div class="hero-identity">
+                    <div class="hero-avatar">🗡️</div>
+                    <div id="hero-name">勇者</div>
+                    <div id="hero-level">Lv.1</div>
+                </div>
+
+                <!-- HP -->
+                <div class="stat-bar">
+                    <div class="stat-label">
+                        <span>❤️ HP</span>
+                        <span><span id="hp-current">100</span> / <span id="hp-max">100</span></span>
+                    </div>
+                    <div class="bar-container">
+                        <div id="hp-bar" class="bar-fill hp" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- MP -->
+                <div class="stat-bar">
+                    <div class="stat-label">
+                        <span>💧 MP</span>
+                        <span><span id="mp-current">30</span> / <span id="mp-max">30</span></span>
+                    </div>
+                    <div class="bar-container">
+                        <div id="mp-bar" class="bar-fill mp" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- EXP -->
+                <div class="stat-bar">
+                    <div class="stat-label">
+                        <span>⭐ EXP</span>
+                        <span><span id="exp-current">0</span> / <span id="exp-max">30</span></span>
+                    </div>
+                    <div class="bar-container">
+                        <div id="exp-bar" class="bar-fill exp" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- 攻防 -->
+                <div class="hero-stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">⚔️</div>
+                        <div class="stat-value" id="hero-atk">10</div>
+                        <div class="stat-name">攻击力</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🛡️</div>
+                        <div class="stat-value" id="hero-def">5</div>
+                        <div class="stat-name">防御力</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- 战斗界面 -->
+    <!-- ============================== -->
+    <div id="battle-screen" class="screen">
+        <div class="battle-header">⚔️ BATTLE ⚔️</div>
+
+        <div class="battle-arena">
+            <!-- 敌人 -->
+            <div class="enemy-display">
+                <div id="enemy-icon">🐺</div>
+                <div id="enemy-name">森林狼</div>
+                <div class="enemy-hp-container">
+                    <div class="bar-container">
+                        <div id="enemy-hp-bar" class="bar-fill hp" style="width: 100%"></div>
+                    </div>
+                    <div id="enemy-hp-text">35 / 35</div>
+                </div>
+            </div>
+
+            <!-- 战斗日志 -->
+            <div class="battle-log-container">
+                <div id="battle-log"></div>
+            </div>
+
+            <!-- 玩家状态 -->
+            <div class="battle-hero-status">
+                <div style="font-size: 32px">🗡️</div>
+                <div class="battle-hero-bars">
+                    <div class="battle-bar">
+                        <div class="stat-label">
+                            <span>❤️ HP</span>
+                            <span><span class="hero-hp-battle"></span></span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill hp hero-hp-bar-battle" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="battle-bar">
+                        <div class="stat-label">
+                            <span>💧 MP</span>
+                            <span><span class="hero-mp-battle"></span></span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-fill mp hero-mp-bar-battle" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作区 -->
+        <div class="battle-controls">
+            <div id="battle-actions"></div>
+            <div id="skills-panel"></div>
+            <div id="items-panel"></div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- 背包界面（覆盖层） -->
+    <!-- ============================== -->
+    <div id="inventory-screen" class="screen">
+        <div class="inventory-panel">
+            <div class="inventory-header">
+                <h2>🎒 冒险者背包</h2>
+                <button id="inventory-close">✕ 关闭</button>
+            </div>
+            <div id="inventory-list"></div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- 游戏结束 -->
+    <!-- ============================== -->
+    <div id="gameover-screen" class="screen">
+        <div class="gameover-content">
+            <div class="gameover-icon">💀</div>
+            <h1 class="gameover-title">GAME OVER</h1>
+            <p class="gameover-sub">勇者倒下了……但冒险不会就此结束。</p>
+            <button id="gameover-restart-btn" class="title-btn">🔄 重新开始</button>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- 通关画面 -->
+    <!-- ============================== -->
+    <div id="victory-screen" class="screen">
+        <div class="victory-content">
+            <div class="victory-icon">🏆</div>
+            <h1 class="victory-title">恭喜通关！</h1>
+            <p class="victory-sub">曾俊文击败了邪恶巨龙·无敌暴龙战神，和平重归大地！</p>
+            <div id="victory-stats"></div>
+            <button id="restart-btn" class="title-btn">🔄 回到标题</button>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- 成就弹窗 -->
+    <!-- ============================== -->
+    <div id="achievement-popup">
+        <span>🏆 成就解锁：</span>
+        <span id="achievement-text"></span>
+    </div>
+
+    <!-- BGM 控制 -->
+    <button id="bgm-toggle" class="header-btn"
+        style="position: fixed; bottom: 10px; right: 10px; z-index: 50; opacity: 0.5;">🔊</button>
+
+    <!-- 脚本 -->
+    <script src="story.js"></script>
+    <script src="game.js"></script>
+
+</body>
+
+</html>
